@@ -11,7 +11,7 @@ This repository documents my coursework, hands-on labs, and exam preparation for
 
 The course was followed in parallel with my **Communication Protocols** course (2nd Year, 2nd Semester). The overlap between these two courses reinforced both my theoretical foundations (OSI/TCP-IP model, VLANs, routing protocols, link-state vs. distance-vector algorithms) and my practical implementation side (**Packet Tracer simulations and Activities**).
 
-This repository serves as a record of my complete learning path: [**lecture materials**](./Cursuri), [**solved labs**](./Laboratoare%rezolvate%-%Hackademy), and [**exam practice tests**](./Examene), each organized by topic.
+This repository serves as a record of my complete learning path: [**lecture materials**](./Cursuri), [**solved labs**](./Laboratoare%20rezolvate%20-%20Hackademy), and [**exam practice tests**](./Examene), each organized by topic.
 
 ## Certification
 

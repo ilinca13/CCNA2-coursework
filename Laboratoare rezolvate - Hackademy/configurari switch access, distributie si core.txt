@@ -1,0 +1,384 @@
+configurare switch acces
+
+no cdp r
+serv pass
+enable sec ciscosecpa55
+enable pass ciscoenapa55
+line con 0
+pass ciscoconpa55
+login
+logg syn
+exec-t 15 15
+exit
+line v 0 15
+pass ciscovtypa55
+login
+logg syn
+exec-t 10 15
+end
+
+
+conf t
+ip domain name cti.ro
+user Admin01 pri 15 sec Admin01pa55
+line v 0 15
+trans in ssh
+login lo
+exit
+crypto key gen rsa
+2048
+ip ssh version 2
+serv time log date msec
+serv time debug date msec
+
+vlan 12
+name ANSI
+exit
+vlan 24
+name NIST
+exit
+vlan 36
+name SANS
+exit
+vlan 39
+name MAN
+exit
+vlan 99
+name NULL
+exit
+
+int range fa0/10 - 15
+sw mode access
+sw access vlan 12
+sw port-sec
+sw port-sec max 2
+sw port-sec mac-add sticky
+sw port-sec violation shut
+sw port-sec aging time 60
+spanning-tree bpduguard en
+spanning-tree portf
+exit
+
+int range fa0/16 - 20
+sw mode access
+sw access vlan 24
+sw port-sec
+sw port-sec max 2
+sw port-sec mac-add sticky
+sw port-sec violation shut
+sw port-sec aging time 60
+spanning-tree bpduguard en
+spanning-tree portf
+exit
+
+int range fa0/21 - 24
+sw mode access
+sw access vlan 36
+sw port-sec
+sw port-sec max 2
+sw port-sec mac-add sticky
+sw port-sec violation shut
+sw port-sec aging time 60
+spanning-tree bpduguard en
+spanning-tree portf
+exit
+
+int range fa0/9
+sw mode access
+sw access vlan 99
+shut
+exit
+
+int range fa0/1 - 8,giga0/1 - 2
+sw mode trunk
+sw trunk native vlan 39
+sw trunk allowed vlan 12,24,36,39
+sw noneg
+exit
+
+int vlan 39
+ip add
+no shut
+exit
+ip default-gateway
+
+
+
+switch distributie D1
+
+PAGP
+
+no cdp r
+serv pass
+enable sec ciscosecpa55
+enable pass ciscoenapa55
+line con 0
+pass ciscoconpa55
+login
+logg syn
+exec-t 15 15
+exit
+line v 0 15
+pass ciscovtypa55
+login
+logg syn
+exec-t 10 15
+end
+
+
+conf t
+ip domain name cti.ro
+user Admin01 pri 15 sec Admin01pa55
+line v 0 15
+trans in ssh
+login lo
+exit
+crypto key gen rsa
+2048
+ip ssh version 2
+logging host 170.208.44.62
+serv time log date msec
+serv time debug date msec
+
+vlan 12
+name ANSI
+exit
+vlan 24
+name NIST
+exit
+vlan 36
+name SANS
+exit
+vlan 39
+name MAN
+exit
+vlan 99
+name NULL
+exit
+
+int range fa0/9 - 24
+sw mode access
+sw access vlan 99
+shut
+exit
+
+int range fa0/5 - 8,giga0/1 - 2
+sw mode trunk
+sw trunk native vlan 39
+sw trunk allowed vlan 12,24,36,39
+sw noneg
+exit
+
+
+int range fa0/1 - 4
+shut
+channel-group 1 mode desirable
+no shut
+exit
+int port-channel 1
+sw mode trunk
+sw trunk native vlan 39
+sw trunk allowed vlan 12,24,36,39
+sw noneg
+exit
+
+int vlan 39
+ip add
+no shut
+exit
+ip default-gateway
+
+D2
+
+LACP
+
+no cdp r
+serv pass
+enable sec ciscosecpa55
+enable pass ciscoenapa55
+line con 0
+pass ciscoconpa55
+login
+logg syn
+exec-t 15 15
+exit
+line v 0 15
+pass ciscovtypa55
+login
+logg syn
+exec-t 10 15
+end
+
+
+conf t
+ip domain name cti.ro
+user Admin01 pri 15 sec Admin01pa55
+line v 0 15
+trans in ssh
+login lo
+exit
+crypto key gen rsa
+2048
+ip ssh version 2
+logging host 170.208.44.62
+serv time log date msec
+serv time debug date msec
+
+vlan 12
+name ANSI
+exit
+vlan 24
+name NIST
+exit
+vlan 36
+name SANS
+exit
+vlan 39
+name MAN
+exit
+vlan 99
+name NULL
+exit
+
+int range fa0/9 - 24
+sw mode access
+sw access vlan 99
+shut
+exit
+
+int range fa0/1 - 4,giga0/1 - 2
+sw mode trunk
+sw trunk native vlan 39
+sw trunk allowed vlan 12,24,36,39
+sw noneg
+exit
+
+
+int range fa0/5 - 8
+shut
+channel-group 2 mode active
+no shut
+exit
+int port-channel 2
+sw mode trunk
+sw trunk native vlan 39
+sw trunk allowed vlan 12,24,36,39
+sw noneg
+exit
+
+int vlan 39
+ip add
+no shut
+exit
+ip default-gateway
+
+
+switch core
+
+no cdp r
+serv pass
+enable sec ciscosecpa55
+enable pass ciscoenapa55
+line con 0
+pass ciscoconpa55
+login
+logg syn
+exec-t 15 15
+exit
+line v 0 15
+pass ciscovtypa55
+login
+logg syn
+exec-t 10 15
+end
+
+
+conf t
+ip domain name cti.ro
+user Admin01 pri 15 sec Admin01pa55
+line v 0 15
+trans in ssh
+login lo
+exit
+crypto key gen rsa
+2048
+ip ssh version 2
+logging host 170.208.44.62
+serv time log date msec
+serv time debug date msec
+
+vlan 12
+name ANSI
+exit
+vlan 24
+name NIST
+exit
+vlan 36
+name SANS
+exit
+vlan 39
+name MAN
+exit
+vlan 99
+name NULL
+exit
+
+int range fa0/9 - 24
+sw mode access
+sw access vlan 99
+shut
+exit
+
+int range fa0/1 - 4
+shut
+channel-group 1 mode desirable
+no shut
+exit
+int port-channel 1
+sw mode trunk
+sw trunk native vlan 39
+sw trunk allowed vlan 12,24,36,39
+sw noneg
+exit
+
+int range fa0/5 - 8
+shut
+channel-group 2 mode active
+no shut
+exit
+int port-channel 3
+sw mode trunk
+sw trunk native vlan 39
+sw trunk allowed vlan 12,24,36,39
+sw noneg
+exit
+
+int vlan 39
+ip add
+no shut
+exit
+ip default-gateway
+
+
+
+interface range fa0/1 - 4
+no channel-group 1
+
+interface range fa0/1 - 8
+duplex full
+speed auto
+
+
+interface g0/2
+switchport mode trunk
+switchport trunk allowed vlan 12,24,36,39
+switchport trunk native vlan 39
+sw noneg
+exit
+
+
+
+
+
+
+

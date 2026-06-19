@@ -1,6 +1,7 @@
 # CCNA2 - Switching, Routing, and Wireless Essentials
 
 ![Cisco](https://img.shields.io/badge/Cisco-CCNA2-1BA0D7?logo=cisco&logoColor=white)
+[![Credly Badge](https://img.shields.io/badge/Credly-Verified%20Badge-FF6600?logo=credly&logoColor=white)](https://www.credly.com/badges/c4a8e3b2-f58d-43ea-a70b-95415db0df06/public_url)
 ![Packet Tracer](https://img.shields.io/badge/Tool-Cisco%20Packet%20Tracer-0096D6)
 ![NetAcad](https://img.shields.io/badge/Certified-NetAcad%20CCNA2-success)
 ![Status](https://img.shields.io/badge/Status-Completed-brightgreen)
